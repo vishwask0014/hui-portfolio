@@ -1,0 +1,102 @@
+.manifesto {
+  background: #f4f1e8;
+  color: #171717;
+}
+
+.inner {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 88px 48px 84px;
+}
+
+.statement {
+  position: relative;
+  min-height: 120px;
+}
+
+.kicker {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 864px;
+  margin: 0 0 0 auto;
+  font-size: clamp(42px, 3.5vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 76px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  border-top: 1px solid rgba(23, 23, 23, 0.2);
+  padding-top: 18px;
+}
+
+.index {
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.name {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  max-width: 280px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.64);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    padding: 64px 20px 56px;
+  }
+
+  .kicker {
+    position: static;
+    margin-bottom: 18px;
+  }
+
+  .title {
+    text-align: left;
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 48px;
+  }
+
+  .copy {
+    max-width: 420px;
+  }
+}

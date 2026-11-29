@@ -1,0 +1,52 @@
+.ribbon {
+  overflow: hidden;
+  background: var(--hui_green);
+  color: var(--hui_black);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 32px 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.mark {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.word {
+  font-family: "Playfair Display SC";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 105%;
+  letter-spacing: -0.01em;
+  color: var(--hui_black);
+
+  @media (max-width: 640px) {
+    font-size: 32px;
+    line-height: normal;
+  }
+}

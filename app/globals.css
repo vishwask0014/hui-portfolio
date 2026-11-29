@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --hui_black: #171717;
+  --hui_green: #c8f36a;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background-color: var(--hui_black);
+  color: var(--hui_green);
+  border: 1px solid var(--hui_green);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+  /* overflow: hidden; */
+
+  .btnBgBubble {
+    border-radius: 99px;
+    position: absolute;
+    left: -60%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--hui_green);
+    transition: all ease-in-out 0.3s;
+  }
+
+  &:hover {
+    cursor: pointer;
+
+    .btnBgBubble {
+      left: 60%;
+    }
+  }
+}
+
+.primaryBtn.smallBtn {
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  gap: 6px;
+
+  .btnBgBubble {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.primaryBtn.mediumBtn {
+  padding: 12px 22px;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  gap: 8px;
+
+  .btnBgBubble {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.primaryBtn.largeBtn {
+  padding: 16px 32px;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  gap: 10px;
+
+  &::before {
+    width: 80px;
+    height: 80px;
+  }
+}

@@ -1,7 +1,28 @@
 import classNames from "classnames";
+import { Anton, Playfair_Display } from "next/font/google";
+import Container from "@/components/common/Container/Container";
 import css from "./Services.module.css";
 import Image from "next/image";
-import React from "react";
+
+const display = Playfair_Display({
+  weight: "500",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const poster = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const digital = {
+  number: "05 — Digital",
+  title: ["Websites &", "Digital Products"],
+  info: "Designed and engineered in-house by a UI engineer and developer — from Figma to production code, fast and pixel-true.",
+  work: ["UI / UX", "Landing pages", "Webflow · Framer", "React · Next.js"],
+  img: "https://picsum.photos/seed/digital/960/720",
+};
 
 const data = [
   {
@@ -10,7 +31,7 @@ const data = [
     number: "01 — Shoot",
     title: "Product Shoots",
     info: "Product, food and fashion photography with a cinematic eye — lit, styled and shot on location across the Tricity.",
-    work: ["Product", "stills", "Food styling", "Lookbooks", "Behind-the-scenes"],
+    work: ["Product stills", "Food styling", "Lookbooks", "Behind-the-scenes"],
   },
   {
     img: "",
@@ -30,7 +51,7 @@ const data = [
   },
   {
     img: "",
-    number: "04 - Reach",
+    number: "04 — Reach",
     class: "reach",
     title: "Campaigns & Discoverability",
     info: "Campaign ideas and storytelling that get your brand noticed, shared and remembered.",
@@ -41,7 +62,7 @@ const data = [
 export default function Services() {
   return (
     <section className={css.services} id="services" aria-labelledby="services-title">
-      <div className={classNames(css.inner, "container-fluid mx-auto xl:container")}>
+      <Container className={css.inner}>
         <header className={css.head}>
           <div className={css.titleContainer}>
             <p className={css.kicker}>Services</p>
@@ -56,48 +77,73 @@ export default function Services() {
           </p>
         </header>
         <div className={css.gridContainer}>
-          {data.map((i, index) => {
+          {data.map((item) => {
             return (
-              <React.Fragment key={index}>
-                <div
-                  className={classNames(
-                    "relative rounded-3xl bg-[#F4F1E9] p-4 xl:rounded-4xl",
-                    css[i.class]
-                  )}
-                >
-                  {/* img */}
-                  <div className="relative h-[220px] w-full overflow-hidden rounded-2xl xl:h-[320px] xl:rounded-3xl">
-                    <Image
-                      alt=""
-                      src={i.img || `https://picsum.photos/seed/${i.class}/960/640`}
-                      fill
-                      sizes="(min-width: 1280px) 33vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  {/* Content Contianer */}
-                  <div>
-                    <span>{i.number}</span>
-                    <div>
-                      <h4>{i.title}</h4>
-                      <p>{i.info} </p>
-                    </div>
-
-                    <ul className="align-center m-0 mt-4 flex list-disc gap-4 border-t border-[var(--hui_black)] px-0">
-                      {i.work.map((item) => (
-                        <li key={item} className="ml-4 pl-0">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <article className={classNames(css.card, css[item.class])} key={item.class}>
+                <div className={css.media}>
+                  <Image
+                    alt=""
+                    src={item.img || `https://picsum.photos/seed/${item.class}/960/640`}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, (min-width: 700px) 55vw, 100vw"
+                    className={css.photo}
+                  />
                 </div>
-              </React.Fragment>
+
+                <div className={css.body}>
+                  <p className={css.number}>{item.number}</p>
+                  <h3 className={classNames(display.className, css.cardTitle)}>{item.title}</h3>
+                  <p className={css.info}>{item.info}</p>
+                  <p className={css.work}>
+                    {item.work.map((work, index) => (
+                      <span key={work}>
+                        {index > 0 ? <span className={css.dot} aria-hidden="true" /> : null}
+                        {work}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </article>
             );
           })}
+
+
+          <article className={css.bigInfoCard}>
+            <div className={css.bigInfoCopy}>
+              <p className={css.bigInfoNumber}>{digital.number}</p>
+              <h3 className={classNames(display.className, css.bigInfoTitle)}>
+                {digital.title[0]}
+                <br />
+                {digital.title[1]}
+              </h3>
+              <p className={css.bigInfoText}>{digital.info}</p>
+              <ul className={css.pills}>
+                {digital.work.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={css.bigInfoMedia}>
+              <Image
+                alt=""
+                src={digital.img}
+                fill
+                sizes="(min-width: 900px) 38vw, 100vw"
+                className={css.photo}
+              />
+              <div className={css.poster}>
+                <p className={classNames(display.className, css.posterKicker)}>While Others</p>
+                <p className={classNames(poster.className, css.posterBlur)}>Blur</p>
+                <p className={css.posterLine}>
+                  <span>We make</span>
+                  <span>You clear</span>
+                </p>
+              </div>
+            </div>
+          </article>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

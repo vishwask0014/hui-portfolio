@@ -2,6 +2,7 @@
 
 import { Playfair_Display } from "next/font/google";
 import classNames from "classnames";
+import Container from "@/components/common/Container/Container";
 import css from "./HeroSection.module.css";
 
 const display = Playfair_Display({
@@ -29,7 +30,7 @@ export default function HeroSection() {
   };
   return (
     <section className={css.hero} aria-label="Introduction">
-      <div className={classNames(css.inner, "container-fluid mx-auto xl:container")}>
+      <Container className={css.inner}>
         <div className={css.top}>
           <div className={css.contactPill} onClick={googleFormBtn}>
             <span className={css.dot} aria-hidden="true" />
@@ -83,7 +84,7 @@ export default function HeroSection() {
             <div className={css.frame} aria-hidden="true" />
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Playfair_Display } from "next/font/google";
 import classNames from "classnames";
+import Container from "@/components/common/Container/Container";
 import css from "./Faq.module.css";
 
 const display = Playfair_Display({
@@ -45,7 +46,7 @@ export default function Faq() {
 
   return (
     <section className={css.faq} id="faq" aria-labelledby="faq-title">
-      <div className={css.inner}>
+      <Container className={css.inner}>
         <div className={css.intro}>
           <p className={css.kicker}>Faq</p>
           <h2 id="faq-title" className={classNames(display.className, css.title)}>
@@ -81,7 +82,7 @@ export default function Faq() {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

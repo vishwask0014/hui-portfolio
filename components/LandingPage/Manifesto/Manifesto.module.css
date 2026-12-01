@@ -4,9 +4,7 @@
 }
 
 .inner {
-  width: min(1440px, 100%);
-  margin: 0 auto;
-  padding: 88px 48px 84px;
+  padding-block: 88px 84px;
 }
 
 .statement {
@@ -78,7 +76,7 @@
 
 @media (max-width: 900px) {
   .inner {
-    padding: 64px 20px 56px;
+    padding-block: 64px 56px;
   }
 
   .kicker {

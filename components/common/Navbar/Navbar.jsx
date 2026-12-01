@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import classNames from "classnames";
+import Container from "@/components/common/Container/Container";
 import css from "./Navbar.module.css";
 
 const menuLinks = [
@@ -80,7 +81,7 @@ export default function Navbar() {
       <div className={css.navSpace} aria-hidden="true" />
 
       <header className={classNames(css.bar, hidden && !open && css.barHidden)}>
-        <div className={classNames(css.pill, "container-fluid mx-auto xl:container")}>
+        <Container className={css.pill} padded={false}>
           <button
             type="button"
             className={classNames(css.burger, open && css.burgerOpen)}
@@ -106,7 +107,7 @@ export default function Navbar() {
               Hire Us
             </a>
           </div>
-        </div>
+        </Container>
       </header>
 
       <div

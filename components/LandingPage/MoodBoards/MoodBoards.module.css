@@ -1,0 +1,237 @@
+.section {
+  scroll-margin-top: 108px;
+  background: var(--hui_black);
+  color: #f4f1ea;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.inner {
+  padding-block: 96px 80px;
+}
+
+.board,
+.pins {
+  animation: board-in 0.4s ease;
+}
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 26px 16px;
+}
+
+.pins {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pinCol {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+.pinsSingle {
+  justify-content: center;
+}
+
+.pinsSingle .pinCol {
+  flex: 0 1 760px;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.spanHalf {
+  flex: 1 1 calc(50% - 12px);
+}
+
+.spanThird {
+  flex: 1 1 calc(33.333% - 16px);
+}
+
+.spanSingle {
+  flex: 1 1 100%;
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.pin {
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+  height: 292px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #141414;
+}
+
+.hSm {
+  height: 240px;
+}
+
+.hMd {
+  height: 320px;
+}
+
+.hLg {
+  height: 410px;
+}
+
+.boardAll .spanHalf .frame {
+  height: 372px;
+}
+
+.boardAll .spanThird .frame {
+  height: 292px;
+}
+
+.art {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  transition: transform 0.55s ease;
+}
+
+.card:hover .art {
+  transform: scale(1.045);
+}
+
+.fillSvg {
+  display: block;
+}
+
+.collage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mosaicRow {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+}
+
+.tile {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.tileSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wordTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4ee5c;
+  color: #1d3310;
+  text-align: center;
+  line-height: 0.86;
+  container-type: inline-size;
+}
+
+.wordTile span {
+  font-size: 23cqw;
+  font-style: italic;
+  font-weight: 500;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    padding-block: 64px 52px;
+  }
+
+  .spanHalf,
+  .spanThird,
+  .spanSingle {
+    flex-basis: calc(50% - 12px);
+    max-width: calc(50% - 8px);
+    margin-inline: 0;
+  }
+
+  .boardAll .spanHalf .frame,
+  .hLg {
+    height: 300px;
+  }
+
+  .boardAll .spanThird .frame,
+  .hMd,
+  .hSm {
+    height: 240px;
+  }
+}
+
+@media (max-width: 700px) {
+  .spanHalf,
+  .spanThird,
+  .spanSingle {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .pins {
+    flex-direction: column;
+  }
+
+  .frame,
+  .hSm,
+  .hMd,
+  .hLg,
+  .boardAll .spanHalf .frame,
+  .boardAll .spanThird .frame {
+    height: 236px;
+  }
+
+  .boardAll .spanHalf .frame,
+  .hLg {
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board,
+  .pins {
+    animation: none;
+  }
+
+  .art {
+    transition: none;
+  }
+
+  .card:hover .art {
+    transform: none;
+  }
+}

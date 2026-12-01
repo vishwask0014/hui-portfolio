@@ -1,5 +1,6 @@
 import { Playfair_Display } from "next/font/google";
 import classNames from "classnames";
+import Container from "@/components/common/Container/Container";
 import css from "./Manifesto.module.css";
 
 const display = Playfair_Display({
@@ -29,8 +30,8 @@ const points = [
 
 export default function Manifesto() {
   return (
-    <section className={css.manifesto} aria-labelledby="manifesto-title">
-      <div className={css.inner}>
+    <section className={css.manifesto} id="studio" aria-labelledby="manifesto-title">
+      <Container className={css.inner}>
         <div className={css.statement}>
           <p className={css.kicker}>Manifesto</p>
           <h2 id="manifesto-title" className={classNames(display.className, css.title)}>
@@ -47,7 +48,7 @@ export default function Manifesto() {
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

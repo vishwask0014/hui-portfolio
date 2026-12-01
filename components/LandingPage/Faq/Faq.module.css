@@ -8,9 +8,7 @@
   grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
   gap: 64px;
   align-items: start;
-  width: min(1440px, 100%);
-  margin: 0 auto;
-  padding: 96px 48px 100px;
+  padding-block: 96px 100px;
 }
 
 .kicker {
@@ -148,7 +146,7 @@
   .inner {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 64px 20px 72px;
+    padding-block: 64px 72px;
   }
 }
 
